@@ -15,21 +15,18 @@ th,td{border:1px solid #ddd;padding:10px;text-align:center}
 th{background:#1a237e;color:white}
 .join{background:#fff3e0;text-align:center}
 .btn{display:inline-block;background:#25D366;color:white;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:10px}
-.btn2{background:#1a237e}
 input,select{padding:10px;width:85%;font-size:16px;margin:5px;border:1px solid #ccc;border-radius:8px}
 footer{text-align:center;padding:15px;color:#888}
 .box{background:#e8f5e9;padding:12px;border-radius:10px;margin-top:10px;font-weight:bold}
 </style>
 </head>
 <body>
-
 <div class="header">
 <h1>🌿 DIVINE DROP 🌿</h1>
 <p>Seabuckthorn + Apricot + Moringa</p>
 <p><b>1 Combo - Rs 1299 Only</b></p>
 <img src="qr.jpg" style="width:160px; border-radius:10px;">
 </div>
-
 <div class="section">
 <h2>💰 MLM Income Plan - Tumhara Wala Final</h2>
 <p>Jo bhi naya banda <b>1299 ka Combo</b> lega, uska paisa uske upar wale 5 logo me aise batega:</p>
@@ -43,24 +40,16 @@ footer{text-align:center;padding:15px;color:#888}
 </table>
 <p style="text-align:center;color:#555">Total 1 Combo pe = <b>385 Rs</b> batega</p>
 </div>
-
 <div class="section">
 <h2>📊 Example - Sab Samajh Aa Jayega</h2>
-<p><b>T2 ne liya:</b> T1 ko 200<br>
-<b>T3 ne liya:</b> T2 ko 200, T1 ko 100<br>
-<b>T4 ne liya:</b> T3 ko 200, T2 ko 100, T1 ko 50<br>
-<b>T5 ne liya:</b> T4 ko 200, T3 ko 100, T2 ko 50, T1 ko 25<br>
-<b>T6 ne liya:</b> T5 ko 200, T4 ko 100, T3 ko 50, T2 ko 25, T1 ko 10</p>
+<p><b>T2 ne liya:</b> T1 ko 200<br><b>T3 ne liya:</b> T2 ko 200, T1 ko 100<br><b>T4 ne liya:</b> T3 ko 200, T2 ko 100, T1 ko 50<br><b>T5 ne liya:</b> T4 ko 200, T3 ko 100, T2 ko 50, T1 ko 25<br><b>T6 ne liya:</b> T5 ko 200, T4 ko 100, T3 ko 50, T2 ko 25, T1 ko 10</p>
 </div>
-
 <div class="section">
 <h2>🏆 CT 5 - Combo Target Bonus</h2>
 <p><b>CT 5 matlab 5 Combo Target pura karo!</b></p>
-<p>1 Combo = 12 Box<br>
-5 Combo = 60 Box pura karne pe = <b>Rs 5000 EXTRA BONUS</b></p>
+<p>1 Combo = 12 Box<br>5 Combo = 60 Box pura karne pe = <b>Rs 5000 EXTRA BONUS</b></p>
 <p>Ye Bonus T1-T5 Income se alag milega.</p>
 </div>
-
 <div class="section">
 <h2>🧮 Income Calculator - Tumhara Wala</h2>
 <p>Naya banda kis Level pe aaya hai? Select karo:</p>
@@ -72,58 +61,23 @@ footer{text-align:center;padding:15px;color:#888}
 <option value="5">T6 ne liya - Tum T1 ho</option>
 </select>
 <div class="box" id="result">Tumko milega: Rs 200 /-</div>
-<script>
-function calc(){
-let l=document.getElementById('level').value;
-let paisa = [200,100,50,25,10];
-let r = paisa[l-1];
-document.getElementById('result').innerHTML = "Tumko milega: Rs " + r + " /- <br>Is Combo se total bata: Rs 385 /-";
-}
-</script>
 </div>
-
 <div class="section">
 <h2>👛 Wallet - Example</h2>
 <p>Tumne 5 logo ko joda, unhone aage joda to:</p>
-<p>Direct Income (5 x 200) = <b>Rs 1000</b><br>
-Level 2 Income (5 x 100) = <b>Rs 500</b><br>
-<b>Total Wallet = Rs 1500</b></p>
+<p>Direct Income (5 x 200) = <b>Rs 1000</b><br>Level 2 Income (5 x 100) = <b>Rs 500</b><br><b>Total Wallet = Rs 1500</b></p>
 </div>
-
 <div class="section join">
 <h2>Abhi Join Karein</h2>
 <p>Divine Drop Family ka hissa banein. Health + Income dono.</p>
 <a class="btn" href="https://chat.whatsapp.com/CqfgMjzwBUc2uGVpUrmfOx?s=cl&p=a&iam=2">Join NOW - WhatsApp Karein</a>
 <br><br>
-
-
-<!-- ORDER FORM SITE KE ANDAR -->
-<div id="order-form-box" style="width:100%; max-width:700px; margin:20px auto; background:white; border-radius:15px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+<div id="order-form-box" style="display:block;width:100%; max-width:700px; margin:20px auto; background:white; border-radius:15px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+<p style="padding:15px;font-weight:bold;">✅ <span id="refShow"></span> ke link se aaye ho - Referral Code apne aap bhar jayega</p>
 <iframe id="orderFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSe-NYEqzyJu1PE7GgC06AdRvR7vqPSY9Hc-PlN9bvcstO41Xw/viewform?embedded=true" width="100%" height="1800" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
 </div>
 </div>
-<script>
-const refCode = new URLSearchParams(window.location.search).get('ref') || '';
-const btn = document.getElementById('orderBtn');
-if(btn && refCode){ btn.href = btn.href + "?usp=pp_url&entry.1000543059=" + encodeURIComponent(refCode); }
-var orderFrame = document.getElementById('orderFrame'); if(orderFrame && refCode){ orderFrame.src = "https://docs.google.com/forms/d/e/1FAIpQLSe-NYEqzyJu1PE7GgC06AdRvR7vqPSY9Hc-PlN9bvcstO41Xw/viewform?embedded=true&entry.1000543059=" + refCode; }
-function makeCode(){
-
-let n = document.getElementById('myname').value;
-if(n==""){alert("Pehle naam likho bhai"); return;}
-let code = n.toUpperCase().replace(/ /g,"") + Math.floor(100+Math.random()*900);
-let link = "https://divine-drop-3.vercel.app/?ref=" + code;
-document.getElementById('mycode').innerHTML = "Tumhara Code: " + code + "<br>Tumhara Link: " + link;
-localStorage.setItem("myRefCode", code);
-localStorage.setItem("myRefLink", link);
-}
-function copyCode(){
-let l = localStorage.getItem("myRefLink");
-if(!l){alert("Pehle code banao"); return;}
-navigator.clipboard.writeText(l);
-alert("Link copy ho gaya!");
-}
-</script><div class="section">
+<div class="section">
 <h2>🎁 Apna Referral Code Banao</h2>
 <p>Apna naam likho, tumhara code ban jayega</p>
 <input type="text" id="myname" placeholder="Apna Naam Likho" style="padding:10px; width:80%">
@@ -132,24 +86,6 @@ alert("Link copy ho gaya!");
 <p id="mycode" style="font-weight:bold; margin-top:15px;"></p>
 <button onclick="copyCode()" style="padding:8px 15px;">Copy Link</button>
 </div>
-
-<script>
-function makeCode(){
-let n = document.getElementById('myname').value;
-if(n==""){alert("Pehle naam likho bhai"); return;}
-let code = n.toUpperCase().replace(/ /g,"") + Math.floor(100+Math.random()*900);
-let link = "https://divine-drop-3.vercel.app/?ref=" + code;
-document.getElementById('mycode').innerHTML = "Tumhara Code: " + code + "<br>Tumhara Link: " + link;
-localStorage.setItem("myRefCode", code);
-localStorage.setItem("myRefLink", link);
-}
-function copyCode(){
-let l = localStorage.getItem("myRefLink");
-if(!l){alert("Pehle code banao"); return;}
-navigator.clipboard.writeText(l);
-alert("Link copy ho gaya!");
-}
-</script>
 <div class="section">
 <h2>🌳 Meri Team - Tree</h2>
 <p>Apna naam likho, tumhari team dikhegi</p>
@@ -158,39 +94,18 @@ alert("Link copy ho gaya!");
 <button onclick="joinTeam()" style="padding:10px 20px; background:#25D366; color:white; border:none;">Team Me Judo</button>
 <div id="myTeam" style="margin-top:15px; text-align:left;"></div>
 </div>
-
-<script>
-function joinTeam(){
-let n = document.getElementById('teamName').value;
-if(!n){alert('Pehle naam likho'); return;}
-let team = JSON.parse(localStorage.getItem('myTeam') || '[]');
-team.push(n);
-localStorage.setItem('myTeam', JSON.stringify(team));
-showTeam();
-}
-function showTeam(){
-let team = JSON.parse(localStorage.getItem('myTeam') || '[]');
-let h = '<b>Total Team: ' + team.length + ' log</b><br><br>';
-team.forEach((m,i)=>{ h += '👤 ' + (i+1) + '. ' + m + '<br>'; });
-document.getElementById('myTeam').innerHTML = h;
-}
-showTeam();
-</script>
-<!-- ===== INCOME BOX START ===== -->
 <div style="background:#fff3cd; padding:20px; border-radius:15px; margin:20px 10px; text-align:center; border:2px solid #ffc107;">
-  <h2>💰 Meri Income - Live</h2>
-  <h3>Total Income: ₹<span id="totalIncome">0</span></h3>
-  <p>Aaj ka Income: ₹<span id="todayIncome">0</span></p>
-  <p style="font-size:14px; color:#555;">Direct: ₹<span id="l1Income">0</span> | 2nd: ₹<span id="l2Income">0</span> | 3rd: ₹<span id="l3Income">0</span> | 4th: ₹<span id="l4Income">0</span> | 5th: ₹<span id="l5Income">0</span></p>
-
-  <input type="text" id="newMemberName" placeholder="Naye bande ka naam" style="padding:10px; width:70%; border-radius:8px; border:1px solid #ccc;">
-  <br><br>
-  <input type="text" id="uplineName" placeholder="Kiske neeche joda? (Upline ka naam)" style="padding:10px; width:70%; border-radius:8px; border:1px solid #ccc;">
-  <br><br>
-  <button onclick="addMemberWithIncome()" style="background:#28a745; color:white; padding:12px 25px; border:none; border-radius:10px; font-size:16px;">Team Me Judo + Income Jodo</button>
-  <div id="incomeList" style="text-align:left; margin-top:15px;"></div>
+<h2>💰 Meri Income - Live</h2>
+<h3>Total Income: ₹<span id="totalIncome">0</span></h3>
+<p>Aaj ka Income: ₹<span id="todayIncome">0</span></p>
+<p style="font-size:14px; color:#555;">Direct: ₹<span id="l1Income">0</span> | 2nd: ₹<span id="l2Income">0</span> | 3rd: ₹<span id="l3Income">0</span> | 4th: ₹<span id="l4Income">0</span> | 5th: ₹<span id="l5Income">0</span></p>
+<input type="text" id="newMemberName" placeholder="Naye bande ka naam" style="padding:10px; width:70%; border-radius:8px; border:1px solid #ccc;">
+<br><br>
+<input type="text" id="uplineName" placeholder="Kiske neeche joda? (Upline ka naam)" style="padding:10px; width:70%; border-radius:8px; border:1px solid #ccc;">
+<br><br>
+<button onclick="addMemberWithIncome()" style="background:#28a745; color:white; padding:12px 25px; border:none; border-radius:10px; font-size:16px;">Team Me Judo + Income Jodo</button>
+<div id="incomeList" style="text-align:left; margin-top:15px;"></div>
 </div>
-<!-- ===== PAYOUT BOX START ===== -->
 <div style="background:#e8f5e9; padding:20px; border-radius:15px; margin:20px 10px;">
 <h2>💸 Payout / Withdrawal</h2>
 <p>Wallet Balance: ₹<span id="walletBalance">0</span></p>
@@ -201,179 +116,39 @@ showTeam();
 <button onclick="withdraw()" style="background:#ff5722; color:white; padding:10px 20px; border:none; border-radius:10px;">Withdraw Karo</button>
 <div id="payoutHistory" style="text-align:left; margin-top:15px;"></div>
 </div>
-<!-- ===== PAYOUT BOX END ===== -->
-<script>
-let teamMembers = []; // {name, upline}
-let incomes = {}; // naam -> total income
-let levelIncomes = {l1:0, l2:0, l3:0, l4:0, l5:0};
-let todayTotal = 0;
-let todayDate = new Date().toDateString();
-let rates = [200, 100, 50, 25, 10]; // Level 1 to 5
-
-function addMemberWithIncome(){
-  let name = document.getElementById('newMemberName').value.trim();
-  let upline = document.getElementById('uplineName').value.trim();
-  if(!name){ alert('Naam likho bhai'); return; }
-  if(!upline && teamMembers.length > 0){ alert('Upline ka naam likho - kiske neeche joda?'); return; }
-
-  teamMembers.push({name:name, upline:upline});
-  teamMembers[teamMembers.length-1].payment = "pending";
-document.getElementById("paymentBox").style.display = "block";
-// CODE 3 - Income Lock - Payment bina Income nahi
-if(teamMembers[teamMembers.length-1].payment === "pending"){
-  updateIncomeDisplay();
-  document.getElementById("memberName").value = "";
-  document.getElementById("uplineName").value = "";
-  return;
-}
-
-  // Income baanto - upar 5 level tak
-  let currentUpline = upline;
-  for(let level=0; level<5; level++){
-    if(!currentUpline) break;
-    let amt = rates[level];
-    if(!incomes[currentUpline]) incomes[currentUpline]=0;
-    incomes[currentUpline] += amt;
-
-    if(level==0) levelIncomes.l1 += amt;
-    if(level==1) levelIncomes.l2 += amt;
-    if(level==2) levelIncomes.l3 += amt;
-    if(level==3) levelIncomes.l4 += amt;
-    if(level==4) levelIncomes.l5 += amt;
-
-    // Aaj ka hisaab
-    if(new Date().toDateString() === todayDate) todayTotal += amt;
-
-    // Agla upline dhoondo
-    let parentObj = teamMembers.find(m => m.name.toLowerCase() === currentUpline.toLowerCase());
-    currentUpline = parentObj ? parentObj.upline : null;
-  }
-
-  updateIncomeDisplay();
-  document.getElementById('newMemberName').value='';
-  document.getElementById('uplineName').value='';
-}
-
-function updateIncomeDisplay(){
-  let total = Object.values(incomes).reduce((a,b)=>a+b,0);
-  document.getElementById('totalIncome').innerText = total;
-  document.getElementById('todayIncome').innerText = todayTotal;
-  document.getElementById('l1Income').innerText = levelIncomes.l1;
-  document.getElementById('l2Income').innerText = levelIncomes.l2;
-  document.getElementById('l3Income').innerText = levelIncomes.l3;
-  document.getElementById('l4Income').innerText = levelIncomes.l4;
-  document.getElementById('l5Income').innerText = levelIncomes.l5;
-
-  let html = '<h4>Income List:</h4>';
-  for(let n in incomes){
-    html += '✅ ' + n + ' - ₹' + incomes[n] + '<br>';
-  }
-  document.getElementById('incomeList').innerHTML = html;
-
-  // Purana Tree wala Total Team bhi update karo agar hai
-  let teamEl = document.getElementById('totalTeam');
-  if(teamEl) teamEl.innerText = teamMembers.length;
-}
-</script>
-<!-- ===== INCOME BOX END ===== -->
-</script>
 <button id="adminResetBtn" onclick="adminReset()" style="display:none;background:#ff0000;color:#fff;padding:10px;border:none;border-radius:8px;width:100%;margin-bottom:10px;font-weight:bold;">Data Saaf Karo (Admin Only)</button>
-<script>
-function adminReset(){
-let p = prompt("Admin Password Dalein:");
-if(p === "Vp1810@P"){localStorage.clear();alert("Data Saaf Ho Gaya!");location.reload();}
-else{alert("Galat Password!");}
-}
-if(window.location.hash === "#admin"){document.getElementById("adminResetBtn").style.display = "block";}
-</script>
-<!-- ===== CODE 1 - PAYMENT APPROVE SYSTEM START ===== -->
 <div id="paymentBox" style="display:none; background:#fff3cd; padding:15px; border:2px solid orange; border-radius:10px; margin:15px;">
-  <h3>⚠️ Payment Pending Hai</h3>
-  <p>Is UPI pe ₹1299 bhejo: <b>DIVINE-DROP@UPI</b></p>
-  <p>Paise bhejne ke baad UTR Number yaha dalo:</p>
-  <input id="utrInput" placeholder="UTR Number dalo" style="padding:8px; width:90%;">
-  <br><br>
-  <button onclick="submitPayment()" style="background:green; color:white; padding:10px 20px; border:none; border-radius:5px;">Payment Bhej Diya</button>
-  <p id="paymentStatus"></p>
+<h3>⚠️ Payment Pending Hai</h3>
+<p>Is UPI pe ₹1299 bhejo: <b>DIVINE-DROP@UPI</b></p>
+<p>Paise bhejne ke baad UTR Number yaha dalo:</p>
+<input id="utrInput" placeholder="UTR Number dalo" style="padding:8px; width:90%;">
+<br><br>
+<button onclick="submitPayment()" style="background:green; color:white; padding:10px 20px; border:none; border-radius:5px;">Payment Bhej Diya</button>
+<p id="paymentStatus"></p>
 </div>
-
 <div id="adminBox" style="display:none; background:#e8ffe8; padding:15px; border:2px solid green; border-radius:10px; margin:15px;">
-  <h3>👑 Admin - Payment Approve Karo</h3>
-  <div id="pendingList"></div>
+<h3>👑 Admin - Payment Approve Karo</h3>
+<div id="pendingList"></div>
 </div>
-
 <script>
-function submitPayment(){
-  let utr = document.getElementById("utrInput").value;
-  if(utr.length < 10){ alert("Sahi UTR dalo - 10 se zyada number hota hai"); return; }
-  let team = JSON.parse(localStorage.getItem("divineTeam") || "[]");
-  // Last wale user ko pakdo
-  if(team.length > 0){
-    team[team.length-1].utr = utr;
-    team[team.length-1].payment = "waiting";
-    localStorage.setItem("divineTeam", JSON.stringify(team));
-  }
-  localStorage.setItem("myPayment", "waiting");
-  localStorage.setItem("myUTR", utr);
-  alert("Request bhej di! Admin Approve karega tab ID Active hogi.");
-  location.reload();
-}
-
-function approveUser(index){
-  let team = JSON.parse(localStorage.getItem("divineTeam") || "[]");
-  team[index].payment = "paid";
-  team[index].status = "active";
-  let nm = team[index].name;
-let all = JSON.parse(localStorage.getItem("teamMembers") || "[]");
-let m = all.find(x => x.name === nm);
-if(m) m.payment = "paid";
-localStorage.setItem("teamMembers", JSON.stringify(all));
-  localStorage.setItem("divineTeam", JSON.stringify(team));
-  alert("Approve Ho Gaya! Ab isko Income milegi.");
-  location.reload();
-}
-function withdraw(){
-  let amt = document.getElementById("amount").value;
-  let upi = document.getElementById("upi").value;
-  if(amt == "" || upi == ""){
-    alert("Amount aur UPI dono daalo bhai");
-    return;
-  }
-  let list = JSON.parse(localStorage.getItem("divinePayout") || "[]");
-  list.push({amt: amt, upi: upi, status: "Pending"});
-  localStorage.setItem("divinePayout", JSON.stringify(list));
-  alert("Payout Request bhej di! Admin Approve karega tab milega.");
-  location.reload();
-}
-function showAdminBox(){
-  let team = JSON.parse(localStorage.getItem("divineTeam") || "[]");
-  let pending = team.filter((u,i) => u.payment === "waiting");
-  if(pending.length > 0){
-    document.getElementById("adminBox").style.display = "block";
-    let html = "";
-    team.forEach((u,i) => {
-      if(u.payment === "waiting"){
-        html += "<p><b>" + u.name + "</b> - UTR: " + u.utr + " <button onclick='approveUser("+i+")' style='background:green;color:white;padding:5px 10px;'>✅ Approve</button></p>";
-      }
-    });
-    document.getElementById("pendingList").innerHTML = html;
-  }
-}
+function calc(){let l=document.getElementById('level').value;let paisa=[200,100,50,25,10];document.getElementById('result').innerHTML="Tumko milega: Rs "+paisa[l-1]+" /- <br>Is Combo se total bata: Rs 385 /-";}
+function makeCode(){let n=document.getElementById('myname').value.trim();if(n==""){alert("Pehle naam likho bhai");return;}let code=n.toUpperCase().replace(/ /g,"")+Math.floor(100+Math.random()*900);let link="https://divine-drop-ozlo.vercel.app/index/?ref="+code;document.getElementById('mycode').innerHTML="Tumhara Code: "+code+"<br>Tumhara Link: "+link;localStorage.setItem("myRefCode",code);localStorage.setItem("myRefLink",link);}
+function copyCode(){let l=localStorage.getItem("myRefLink");if(!l){alert("Pehle code banao");return;}navigator.clipboard.writeText(l);alert("Link copy ho gaya!");}
+function joinTeam(){let n=document.getElementById('teamName').value;if(!n){alert('Pehle naam likho');return;}let team=JSON.parse(localStorage.getItem('myTeam')||'[]');team.push(n);localStorage.setItem('myTeam',JSON.stringify(team));showTeam();}
+function showTeam(){let team=JSON.parse(localStorage.getItem('myTeam')||'[]');let h='<b>Total Team: '+team.length+' log</b><br><br>';team.forEach((m,i)=>{h+='👤 '+(i+1)+'. '+m+'<br>';});document.getElementById('myTeam').innerHTML=h;}
+showTeam();
+var refCode=new URLSearchParams(window.location.search).get('ref')||'';
+if(refCode){localStorage.setItem('myRef',refCode);var rs=document.getElementById('refShow');if(rs) rs.innerText=refCode;var frame=document.getElementById('orderFrame');if(frame) frame.src="https://docs.google.com/forms/d/e/1FAIpQLSe-NYEqzyJu1PE7GgC06AdRvR7vqPSY9Hc-PlN9bvcstO41Xw/viewform?embedded=true&entry.1000543059="+encodeURIComponent(refCode);var banner=document.createElement('div');banner.innerHTML="✅ Aapko "+refCode+" ne bataya hai - Referral Code apne aap bhar jayega";banner.style.cssText="background:green;color:white;padding:10px;text-align:center;font-weight:bold;position:fixed;top:0;left:0;right:0;z-index:9999;";document.body.prepend(banner);var up=document.getElementById('uplineName');if(up) up.value=refCode;}
+let teamMembers=[];let incomes={};let levelIncomes={l1:0,l2:0,l3:0,l4:0,l5:0};let todayTotal=0;let todayDate=new Date().toDateString();let rates=[200,100,50,25,10];
+function addMemberWithIncome(){let name=document.getElementById('newMemberName').value.trim();let upline=document.getElementById('uplineName').value.trim()||refCode||'';if(!name){alert('Naam likho bhai');return;}teamMembers.push({name:name,upline:upline,payment:"pending"});let currentUpline=upline;for(let level=0;level<5;level++){if(!currentUpline) break;let amt=rates[level];if(!incomes[currentUpline]) incomes[currentUpline]=0;incomes[currentUpline]+=amt;if(level==0) levelIncomes.l1+=amt;if(level==1) levelIncomes.l2+=amt;if(level==2) levelIncomes.l3+=amt;if(level==3) levelIncomes.l4+=amt;if(level==4) levelIncomes.l5+=amt;if(new Date().toDateString()===todayDate) todayTotal+=amt;let parentObj=teamMembers.find(m=>m.name.toLowerCase()===currentUpline.toLowerCase());currentUpline=parentObj?parentObj.upline:null;}updateIncomeDisplay();document.getElementById('newMemberName').value='';document.getElementById('uplineName').value=refCode||'';}
+function updateIncomeDisplay(){let total=Object.values(incomes).reduce((a,b)=>a+b,0);document.getElementById('totalIncome').innerText=total;document.getElementById('todayIncome').innerText=todayTotal;document.getElementById('l1Income').innerText=levelIncomes.l1;document.getElementById('l2Income').innerText=levelIncomes.l2;document.getElementById('l3Income').innerText=levelIncomes.l3;document.getElementById('l4Income').innerText=levelIncomes.l4;document.getElementById('l5Income').innerText=levelIncomes.l5;let html='<h4>Income List:</h4>';for(let n in incomes){html+='✅ '+n+' - ₹'+incomes[n]+'<br>';}document.getElementById('incomeList').innerHTML=html;}
+function adminReset(){let p=prompt("Admin Password Dalein:");if(p==="Vp1810@P"){localStorage.clear();alert("Data Saaf Ho Gaya!");location.reload();}else{alert("Galat Password!");}}
+if(window.location.hash==="#admin"){document.getElementById("adminResetBtn").style.display="block";}
+function submitPayment(){let utr=document.getElementById("utrInput").value;if(utr.length<10){alert("Sahi UTR dalo - 10 se zyada number hota hai");return;}localStorage.setItem("myPayment","waiting");localStorage.setItem("myUTR",utr);alert("Request bhej di! Admin Approve karega tab ID Active hogi.");location.reload();}
+function approveUser(index){let team=JSON.parse(localStorage.getItem("divineTeam")||"[]");team[index].payment="paid";team[index].status="active";localStorage.setItem("divineTeam",JSON.stringify(team));alert("Approve Ho Gaya! Ab isko Income milegi.");location.reload();}
+function withdraw(){let amt=document.getElementById("amount").value;let upi=document.getElementById("upi").value;if(amt==""||upi==""){alert("Amount aur UPI dono daalo bhai");return;}let list=JSON.parse(localStorage.getItem("divinePayout")||"[]");list.push({amt:amt,upi:upi,status:"Pending"});localStorage.setItem("divinePayout",JSON.stringify(list));alert("Payout Request bhej di! Admin Approve karega tab milega.");location.reload();}
+function showAdminBox(){let team=JSON.parse(localStorage.getItem("divineTeam")||"[]");let pending=team.filter(u=>u.payment==="waiting");if(pending.length>0){document.getElementById("adminBox").style.display="block";let html="";team.forEach((u,i)=>{if(u.payment==="waiting"){html+="<p><b>"+u.name+"</b> - UTR: "+u.utr+" <button onclick='approveUser("+i+")' style='background:green;color:white;padding:5px 10px;'>✅ Approve</button></p>";}});document.getElementById("pendingList").innerHTML=html;}}
 showAdminBox();
-</script>
-<!-- ===== CODE 1 END ===== -->
-<script>
-  var urlParams = new URLSearchParams(window.location.search);
-  var refCode = urlParams.get('ref');
-  if(refCode){
-    localStorage.setItem('myRef', refCode);
-    var frame = document.getElementById('orderFrame');
-if(frame){ frame.src = "https://docs.google.com/forms/d/e/1FAIpQLSe-NYEqzyJu1PE7GgC06AdRvR7vqPSY9Hc-PlN9bvcstO41Xw/viewform?usp=pp_url&entry.1000543059=" + encodeURIComponent(refCode); }
-    var banner = document.createElement('div');
-    banner.innerHTML = "✅ Aapko " + refCode + " ne bataya hai - Order Form me Code apne aap bhar jayega";
-    banner.style.cssText = "background:green;color:white;padding:10px;text-align:center;font-weight:bold;position:fixed;top:0;left:0;right:0;z-index:9999;";
-    document.body.prepend(banner);
-  }
 </script>
 <footer>© 2026 Divine Drop | Seabuckthorn + Apricot + Moringa</footer>
 </body>
