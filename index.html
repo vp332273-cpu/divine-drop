@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divine Drop - Health + Income</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6ff;color:#222}
+.header{background:linear-gradient(135deg,#1a237e,#ff9800);color:white;text-align:center;padding:30px 15px}
+.header h1{font-size:32px;margin:0}
+.section{background:white;margin:15px;padding:20px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+h2{color:#1a237e}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid #ddd;padding:10px;text-align:center}
+th{background:#1a237e;color:white}
+.join{background:#fff3e0;text-align:center}
+.btn{display:inline-block;background:#25D366;color:white;padding:14px 25px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px;margin-top:10px}
+input,select{padding:10px;width:85%;font-size:16px;margin:5px;border:1px solid #ccc;border-radius:8px}
+footer{text-align:center;padding:15px;color:#888}
+.box{background:#e8f5e9;padding:12px;border-radius:10px;margin-top:10px;font-weight:bold}
+</style>
+</head>
+<body>
+ <!-- ADMIN APPROVE BUTTON - PROFESSIONAL -->
+<div id="adminBox" style="background:#FFF8DC; padding:15px; text-align:center; border:1px solid #FFD700; border-radius:10px; margin:10px;">
+<b>💳 PAYMENT STATUS</b><br>
+<div id="payStatus" style="margin:8px; font-weight:bold; color:#B8860B;">⏳ Payment Pending - Waiting for Admin Approval...</div>
+<button onclick="showPending()" style="padding:10px 15px; background:#111; color:white; border-radius:8px;">Check Pending Status</button>
+<button onclick="approveWithPassword()" style="padding:10px 15px; background:#00A651; color:white; border-radius:8px;">Approve Payment ✅</button>
+</div>
+<script>
+function approveWithPassword(){
+  var p = prompt("Admin Password dalo:");
+  if(p === "VP1810@P"){
+    approveAllPending();
+    document.getElementById("payStatus").innerHTML = "✅ Payment Successful <br><small>Transaction Verified by Admin</small>";
+    document.getElementById("payStatus").style.color = "green";
+  } else {
+    alert("Access Denied! ❌ Sirf Owner Approve kar sakta hai.");
+  }
+}
+</script>
+<h1>🌿 DIVINE DROP 🌿</h1>
+<p>Seabuckthorn + Apricot + Moringa</p>
+<p><b>1 Combo - Rs 1299 Only</b></p>
+<img src="qr.jpg" style="width:160px; border-radius:10px;">
+</div>
+<div class="section">
+<h2>💰 MLM Income Plan - Tumhara Wala Final</h2>
+<p>Jo bhi naya banda <b>1299 ka Combo</b> lega, uska paisa uske upar wale 5 logo me aise batega:</p>
+<table>
+<tr><th>Upar Wala Kaun?</th><th>Usko Milega</th></tr>
+<tr><td><b>1st Upar - Direct</b></td><td><b>Rs 200</b></td></tr>
+<tr><td><b>2nd Upar</b></td><td><b>Rs 100</b></td></tr>
+<tr><td><b>3rd Upar</b></td><td><b>Rs 50</b></td></tr>
+<tr><td><b>4th Upar</b></td><td><b>Rs 25</b></td></tr>
+<tr><td><b>5th Upar</b></td><td><b>Rs 10</b></td></tr>
+</table>
+<p style="text-align:center;color:#555">Total 1 Combo pe = <b>385 Rs</b> batega</p>
+</div>
+<div class="section">
+<h2>📊 Example - Sab Samajh Aa Jayega</h2>
+<p><b>T2 ne liya:</b> T1 ko 200<br><b>T3 ne liya:</b> T2 ko 200, T1 ko 100<br><b>T4 ne liya:</b> T3 ko 200, T2 ko 100, T1 ko 50<br><b>T5 ne liya:</b> T4 ko 200, T3 ko 100, T2 ko 50, T1 ko 25<br><b>T6 ne liya:</b> T5 ko 200, T4 ko 100, T3 ko 50, T2 ko 25, T1 ko 10</p>
+</div>
+<div class="section">
+<h2>🏆 CT 5 - Combo Target Bonus</h2>
+<p><b>CT 5 matlab 5 Combo Target pura karo!</b></p>
+<p>1 Combo = 12 Box<br>5 Combo = 60 Box pura karne pe = <b>Rs 5000 EXTRA BONUS</b></p>
+<p>Ye Bonus T1-T5 Income se alag milega.</p>
+</div>
+<div class="section">
+<h2>🧮 Income Calculator - Tumhara Wala</h2>
+<p>Naya banda kis Level pe aaya hai? Select karo:</p>
+<select id="level" onchange="calc()">
+<option value="1">T2 ne liya - Tum T1 ho</option>
+<option value="2">T3 ne liya - Tum T1 ho</option>
+<option value="3">T4 ne liya - Tum T1 ho</option>
+<option value="4">T5 ne liya - Tum T1 ho</option>
+<option value="5">T6 ne liya - Tum T1 ho</option>
+</select>
+<div class="box" id="result">Tumko milega: Rs 200 /-</div>
+</div>
+<div class="section">
+<h2>👛 Wallet - Example</h2>
+<p>Tumne 5 logo ko joda, unhone aage joda to:</p>
+<p>Direct Income (5 x 200) = <b>Rs 1000</b><br>Level 2 Income (5 x 100) = <b>Rs 500</b><br><b>Total Wallet = Rs 1500</b></p>
+</div>
+<div class="section join">
+<h2>Abhi Join Karein</h2>
+<p>Divine Drop Family ka hissa banein. Health + Income dono.</p>
+<a class="btn" href="https://chat.whatsapp.com/CqfgMjzwBUc2uGVpUrmfOx?s=cl&p=a&iam=2">Join NOW - WhatsApp Karein</a>
+<br><br>
+<div id="order-form-box" style="display:block;width:100%; max-width:700px; margin:20px auto; background:white; border-radius:15px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+<p style="padding:15px;font-weight:bold;">✅ <span id="refShow"></span> ke link se aaye ho - Referral Code apne aap bhar jayega</p>
+<iframe id="orderFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSe-NYEqzyJu1PE7GgC06AdRvR7vqPSY9Hc-PlN9bvcstO41Xw/viewform?embedded=true" width="100%" height="1800" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+
+</div>
+<div class="section">
+<h2>🎁 Apna Referral Code Banao</h2>
+<p>Apna naam likho, tumhara code ban jayega</p>
+<input type="text" id="myname" placeholder="Apna Naam Likho" style="padding:10px; width:80%">
+<br><br>
+<button onclick="makeCode()" style="padding:10px 20px; background:#25D366; color:white; border:none; border-radius:8px;">Mera Code Banao</button>
+<p id="mycode" style="font-weight:bold; margin-top:15px;"></p>
+<button onclick="copyCode()" style="padding:8px 15px;">Copy Link</button>
+</div>
+<div class="section">
+<h2>🌳 Meri Team - Tree</h2>
+<p>Apna naam likho, tumhari team dikhegi</p>
+<input type="text" id="teamName" placeholder="Apna Naam Likho" style="padding:10px; width:80%">
+<br><br>
+<button onclick="joinTeam()" style="padding:10px 20px; background:#25D366; color:white; border:none;">Team Me Judo</button>
+<div id="myTeam" style="margin-top:15px; text-align:left;"></div>
+</div>
+<div style="background:#fff3cd; padding:20px; border-radius:15px; margin:20px 10px; text-align:center; border:2px solid #ffc107;">
+<h2>💰 Meri Income - Live</h2>
+<h3>Total Income: ₹<span id="totalIncome">0</span></h3>
+<p>Aaj ka Income: ₹<span id="todayIncome">0</span></p>
+<p style="font-size:14px; color:#555;">Direct: ₹<span id="l1Income">0</span> | 2nd: ₹<span id="l2Income">0</span> | 3rd: ₹<span id="l3Income">0</span> | 4th: ₹<span id="l4Income">0</span> | 5th: ₹<span id="l5Income">0</span></p>
+<input type="text" id="newMemberName" placeholder="Naye bande ka naam" style="padding:10px; width:70%; border-radius:8px; border:1px solid #ccc;">
+<br><br>
+<input type="text" id="uplineName" placeholder="Kiske neeche joda? (Upline ka naam)" style="padding:10px; width:70%; border-radius:8px; border:1px solid #ccc;">
+<br><br>
+<button onclick="addMemberWithIncome()" style="background:#28a745; color:white; padding:12px 25px; border:none; border-radius:10px; font-size:16px;">Team Me Judo + Income Jodo</button>
+<div id="incomeList" style="text-align:left; margin-top:15px;"></div>
+</div>
+<div style="background:#e8f5e9; padding:20px; border-radius:15px; margin:20px 10px;">
+<h2>💸 Payout / Withdrawal</h2>
+<p>Wallet Balance: ₹<span id="walletBalance">0</span></p>
+<input type="number" id="amount" placeholder="Kitna nikalna hai?" style="padding:10px; width:90%; margin:5px;">
+<br><br>
+<input type="text" id="upi" placeholder="Apna UPI ID daalo" style="padding:10px; width:90%; margin:5px;">
+<br><br>
+<button onclick="withdraw()" style="background:#ff5722; color:white; padding:10px 20px; border:none; border-radius:10px;">Withdraw Karo</button>
+<div id="payoutHistory" style="text-align:left; margin-top:15px;"></div>
+</div>
+<button id="adminResetBtn" onclick="adminReset()" style="display:none;background:#ff0000;color:#fff;padding:10px;border:none;border-radius:8px;width:100%;margin-bottom:10px;font-weight:bold;">Data Saaf Karo (Admin Only)</button>
+<div id="paymentBox" style="display:none; background:#fff3cd; padding:15px; border:2px solid orange; border-radius:10px; margin:15px;">
+<h3>⚠️ Payment Pending Hai</h3>
+<p>Is UPI pe ₹1299 bhejo: <b>DIVINE-DROP@UPI</b></p>
+<p>Paise bhejne ke baad UTR Number yaha dalo:</p>
+<input id="utrInput" placeholder="UTR Number dalo" style="padding:8px; width:90%;">
+<br><br>
+<button onclick="submitPayment()" style="background:green; color:white; padding:10px 20px; border:none; border-radius:5px;">Payment Bhej Diya</button>
+<p id="paymentStatus"></p>
+</div>
+<div id="adminBox" style="display:none; background:#e8ffe8; padding:15px; border:2px solid green; border-radius:10px; margin:15px;">
+<h3>👑 Admin - Payment Approve Karo</h3>
+<div id="pendingList"></div>
+</div>
+<script>
+function calc(){let l=document.getElementById('level').value;let paisa=[200,100,50,25,10];document.getElementById('result').innerHTML="Tumko milega: Rs "+paisa[l-1]+" /- <br>Is Combo se total bata: Rs 385 /-";}
+function makeCode(){let n=document.getElementById('myname').value.trim();if(n==""){alert("Pehle naam likho bhai");return;}let code=n.toUpperCase().replace(/ /g,"")+Math.floor(100+Math.random()*900);let link="https://divine-drop-ozlo.vercel.app/index/?ref="+code;document.getElementById('mycode').innerHTML="Tumhara Code: "+code+"<br>Tumhara Link: "+link;localStorage.setItem("myRefCode",code);localStorage.setItem("myRefLink",link);}
+function copyCode(){let l=localStorage.getItem("myRefLink");if(!l){alert("Pehle code banao");return;}navigator.clipboard.writeText(l);alert("Link copy ho gaya!");}
+function joinTeam(){let n=document.getElementById('teamName').value;if(!n){alert('Pehle naam likho');return;}let team=JSON.parse(localStorage.getItem('myTeam')||'[]');team.push(n);localStorage.setItem('myTeam',JSON.stringify(team));showTeam();}
+function showTeam(){let team=JSON.parse(localStorage.getItem('myTeam')||'[]');let h='<b>Total Team: '+team.length+' log</b><br><br>';team.forEach((m,i)=>{h+='👤 '+(i+1)+'. '+m+'<br>';});document.getElementById('myTeam').innerHTML=h;}
+showTeam();
+var refCode=new URLSearchParams(window.location.search).get('ref')||'';
+if(refCode){localStorage.setItem('myRef',refCode);var rs=document.getElementById('refShow');if(rs) rs.innerText=refCode;var frame=document.getElementById('orderFrame');if(frame) frame.src="https://docs.google.com/forms/d/e/1FAIpQLSe-NYEqzyJu1PE7GgC06AdRvR7vqPSY9Hc-PlN9bvcstO41Xw/viewform?embedded=true&entry.1000543059="+encodeURIComponent(refCode);var banner=document.createElement('div');banner.innerHTML="✅ Aapko "+refCode+" ne bataya hai - Referral Code apne aap bhar jayega";banner.style.cssText="background:green;color:white;padding:10px;text-align:center;font-weight:bold;position:fixed;top:0;left:0;right:0;z-index:9999;";document.body.prepend(banner);var up=document.getElementById('uplineName');if(up) up.value=refCode;}
+let teamMembers=[];let incomes={};let levelIncomes={l1:0,l2:0,l3:0,l4:0,l5:0};let todayTotal=0;let todayDate=new Date().toDateString();let rates=[200,100,50,25,10];
+function addMemberWithIncome(){let name=document.getElementById('newMemberName').value.trim();let upline=document.getElementById('uplineName').value.trim()||refCode||'';if(!name){alert('Naam likho bhai');return;}teamMembers.push({name:name,upline:upline,payment:"pending"});let currentUpline=upline;for(let level=0;level<5;level++){if(!currentUpline) break;let amt=rates[level];if(!incomes[currentUpline]) incomes[currentUpline]=0;incomes[currentUpline]+=amt;if(level==0) levelIncomes.l1+=amt;if(level==1) levelIncomes.l2+=amt;if(level==2) levelIncomes.l3+=amt;if(level==3) levelIncomes.l4+=amt;if(level==4) levelIncomes.l5+=amt;if(new Date().toDateString()===todayDate) todayTotal+=amt;let parentObj=teamMembers.find(m=>m.name.toLowerCase()===currentUpline.toLowerCase());currentUpline=parentObj?parentObj.upline:null;}updateIncomeDisplay();document.getElementById('newMemberName').value='';document.getElementById('uplineName').value=refCode||'';}
+function updateIncomeDisplay(){let total=Object.values(incomes).reduce((a,b)=>a+b,0);document.getElementById('totalIncome').innerText=total;document.getElementById('todayIncome').innerText=todayTotal;document.getElementById('l1Income').innerText=levelIncomes.l1;document.getElementById('l2Income').innerText=levelIncomes.l2;document.getElementById('l3Income').innerText=levelIncomes.l3;document.getElementById('l4Income').innerText=levelIncomes.l4;document.getElementById('l5Income').innerText=levelIncomes.l5;let html='<h4>Income List:</h4>';for(let n in incomes){html+='✅ '+n+' - ₹'+incomes[n]+'<br>';}document.getElementById('incomeList').innerHTML=html;}
+function adminReset(){let p=prompt("Admin Password Dalein:");if(p==="Vp1810@P"){localStorage.clear();alert("Data Saaf Ho Gaya!");location.reload();}else{alert("Galat Password!");}}
+if(window.location.hash==="#admin"){document.getElementById("adminResetBtn").style.display="block";}
+function submitPayment(){let utr=document.getElementById("utrInput").value;if(utr.length<10){alert("Sahi UTR dalo - 10 se zyada number hota hai");return;}localStorage.setItem("myPayment","waiting");localStorage.setItem("myUTR",utr);alert("Request bhej di! Admin Approve karega tab ID Active hogi.");location.reload();}
+function approveUser(index){let team=JSON.parse(localStorage.getItem("divineTeam")||"[]");team[index].payment="paid";team[index].status="active";localStorage.setItem("divineTeam",JSON.stringify(team));alert("Approve Ho Gaya! Ab isko Income milegi.");location.reload();}
+function withdraw(){let amt=document.getElementById("amount").value;let upi=document.getElementById("upi").value;if(amt==""||upi==""){alert("Amount aur UPI dono daalo bhai");return;}let list=JSON.parse(localStorage.getItem("divinePayout")||"[]");list.push({amt:amt,upi:upi,status:"Pending"});localStorage.setItem("divinePayout",JSON.stringify(list));alert("Payout Request bhej di! Admin Approve karega tab milega.");location.reload();}
+function showAdminBox(){let team=JSON.parse(localStorage.getItem("divineTeam")||"[]");let pending=team.filter(u=>u.payment==="waiting");if(pending.length>0){document.getElementById("adminBox").style.display="block";let html="";team.forEach((u,i)=>{if(u.payment==="waiting"){html+="<p><b>"+u.name+"</b> - UTR: "+u.utr+" <button onclick='approveUser("+i+")' style='background:green;color:white;padding:5px 10px;'>✅ Approve</button></p>";}});document.getElementById("pendingList").innerHTML=html;}}
+showAdminBox();
+</script>
+<footer>© 2026 Divine Drop | Seabuckthorn + Apricot + Moringa</footer>
+</body>
+<!--UTOMATIC SYSTEM ADD-ON - PURANA SAB VAISA HI RAHEGA ===== -->
+<script> 
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwEGCtXDzszE2d2uwc6Q-3TRsgUnCalBm4dmpdZhyJ1CW8NDYizSDCCMgNJyAjG302-Eg/exec";
+// AUTOMATIC - Purane manual button ko band karo, Auto chalu karo
+var RATES_AUTO = [200,100,50,25,10];
+function getUsersAuto(){ return JSON.parse(localStorage.getItem('divineUsers')||'[]'); }
+function saveUsersAuto(u){ localStorage.setItem('divineUsers', JSON.stringify(u)); }
+function getIncomesAuto(){ return JSON.parse(localStorage.getItem('divineIncomes')||'[]'); }
+function saveIncomesAuto(i){ localStorage.setItem('divineIncomes', JSON.stringify(i)); }
+
+// Jab koi naya banda Join karega to ye apne aap chalega
+function autoJoinNew(name, mobile, referrer){
+  let users = getUsersAuto();
+  let clean = name.toUpperCase().replace(/[^A-Z]/g,"");
+  let myCode = clean + mobile.toString().slice(-3) + Math.floor(10+Math.random()*90);
+  let newUser = { name:name, mobile:mobile, code:myCode, referrer:(referrer||'').toUpperCase(), date:new Date().toDateString() };
+  users.push(newUser); saveUsersAuto(users);
+  fetch(SHEET_URL,{
+method:'POST',mode:'no-cors',
+body:JSON.stringify({name:newUser.name,mobile:newUser.mobile,myCode:newUser.code,referrerCode:newUser.referrer})});
+  let incomes = getIncomesAuto();
+  let cur = (referrer||'').toUpperCase();
+  for(let level=0; level<5; level++){
+    if(!cur) break;
+    let up = users.find(u=>u.code===cur);
+    if(!up) break;
+    incomes.push({ toCode:up.code, toName:up.name, fromName:name, level:level+1, amount:RATES_AUTO[level], date:new Date().toDateString() });
+    cur = up.referrer;
+  }
+  saveIncomesAuto(incomes);
+  return myCode;
+}
+
+// Purane wale addMemberWithIncome ko Automatic se badal diya - ab button dabane ki zaroorat nahi, Join hote hi Income apne aap
+console.log("AUTOMATIC SYSTEM ON - Rates 200,100,50,25,10");
+</script>
+<script>
+// ===== BULK APPROVE - Ek Click me Sab Approve =====
+function approveAllPending(){
+  let users = JSON.parse(localStorage.getItem('divineUsers')||'[]');
+  let pending = users.filter(u=>u.payment==="pending");
+  if(pending.length===0){ alert("Koi Pending Payment nahi hai"); return; }
+  if(!confirm(pending.length + " logo ki Payment Approve kar du? Sabko Income mil jayegi.")) return;
+  
+  let count = 0;
+  pending.forEach(p=>{
+    confirmPayment(p.code);
+    count++;
+  });
+  alert(count + " logo ki Payment Approve ho gayi! Sabki Income baat di gayi.");
+}
+
+// Admin ke liye Pending list dekhne ke liye
+function showPending(){
+  let users = JSON.parse(localStorage.getItem('divineUsers')||'[]');
+  let pending = users.filter(u=>u.payment==="pending");
+  console.log("Pending Payment wale: ", pending);
+  alert("Pending: " + pending.length + " log. Approve karne ke liye approveAllPending() likho ya Button dabao.");
+}
+console.log("BULK APPROVE ON - Ek Click me Sab Approve");
+</script>
+<script>
+// ===== PAYMENT LOCK - Join pe Team, Payment pe Income =====
+var RATES_PAY = [200,100,50,25,10];
+function autoJoinNew(name, mobile, referrer){
+  let users = JSON.parse(localStorage.getItem('divineUsers')||'[]');
+  let clean = name.toUpperCase().replace(/[^A-Z]/g,"");
+  let myCode = clean + mobile.toString().slice(-3) + Math.floor(10+Math.random()*90);
+  let newUser = { name:name, mobile:mobile, code:myCode, referrer:(referrer||'').toUpperCase(), payment:"pending", date:new Date().toDateString() };
+  users.push(newUser);
+  localStorage.setItem('divineUsers', JSON.stringify(users));
+  console.log("JOIN HO GAYA - Team me naam aa gaya, Income abhi 0 hai. Code: " + myCode);
+  return myCode;
+}
+function confirmPayment(userCode){
+  let users = JSON.parse(localStorage.getItem('divineUsers')||'[]');
+  let me = users.find(u=>u.code===userCode);
+  if(!me) return;
+  if(me.payment==="paid") return;
+  me.payment = "paid";
+  localStorage.setItem('divineUsers', JSON.stringify(users));
+  let incomes = JSON.parse(localStorage.getItem('divineIncomes')||'[]');
+  let cur = me.referrer;
+  for(let level=0; level<5; level++){
+    if(!cur) break;
+    let up = users.find(u=>u.code===cur);
+    if(!up) break;
+    incomes.push({ toCode:up.code, toName:up.name, fromName:me.name, level:level+1, amount:RATES_PAY[level], date:new Date().toDateString() });
+    cur = up.referrer;
+  }
+  localStorage.setItem('divineIncomes', JSON.stringify(incomes));
+}
+console.log("PAYMENT LOCK ON - Team = Join pe, Income = Payment pe");
+</script>
+<script>async function loadFromSheet(){
+  try{
+    let r = await fetch(SHEET_URL);
+    let d = await r.json();
+    if(d.users && d.users.length){
+      let old = JSON.parse(localStorage.getItem('divineUsers')||'[]');
+      let map = {};
+      old.forEach(u=>{ map[u.code]=u; });
+      d.users.forEach(u=>{
+        if(u.myCode) map[u.myCode]={name:u.name,mobile:String(u.mobile),code:u.myCode,referrer:(u.referrerCode||'').toUpperCase(),payment:u.payment||'pending'};
+      });
+      localStorage.setItem('divineUsers', JSON.stringify(Object.values(map)));
+    }
+  }catch(e){}
+}
+loadFromSheet();
+function showTeamFromSheet(myName){
+  let users = JSON.parse(localStorage.getItem('divineUsers')||'[]');
+  if(!myName) return;
+  localStorage.setItem('myTeamName', myName);
+  let me = users.find(u=>u.name.toLowerCase()===myName.toLowerCase());
+  let myCode = me ? me.code : myName.toUpperCase();
+  let team = [];
+  let queue = [myCode];
+  let seen = new Set([myCode]);
+  while(queue.length){
+    let cur = queue.shift();
+    users.forEach(u=>{
+      if(u.referrer===cur && !seen.has(u.code)){
+        seen.add(u.code); team.push(u); queue.push(u.code);
+      }
+    });
+  }
+  let h='<b>Total Team: '+team.length+' log</b><br><br>';
+  team.forEach((m,i)=>{h+='👤 '+(i+1)+'. '+m.name+' - '+(m.payment||'pending')+'<br>';});
+  if(!team.length) h+='Abhi koi nahi juda hai';
+  document.getElementById('myTeam').innerHTML=h;
+}
+// AUTO TEAM - Site kholte hi Team apne aap dikhegi
+setTimeout(()=>{
+  let saved = localStorage.getItem('myTeamName') || new URLSearchParams(window.location.search).get('ref') || ''; || localStorage.getItem('myRefCode') || '';
+  let box = document.getElementById('teamName');
+  if(box && saved){ box.value = saved; showTeamFromSheet(saved); }
+}, 2000);
+</script>
+</html>
