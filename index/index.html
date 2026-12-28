@@ -94,7 +94,7 @@ footer{text-align:center;padding:15px;color:#888}
 
 <footer>© 2026 Divine Drop | Seabuckthorn + Apricot + Moringa</footer>
 <script>
-const SHEET_URL = "https://script.google.com/macros/s/AKfycbxcJG4kwVtgItMpQJTTXYR6ApyzjnQrdeJkrfUgu5AnjSuW4vC4H6hEjGQ2rpf7yvab/exec";
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwaWWnAyFM9Dex0Ic9A43nye1xKQYuEpAn2drHD-SS8j59-mDkSPgndILWCaOcGJ_6O/exec";
 const RATES = [200,100,50,25,10];
 const ADMIN_PASS = "VP1810@P";
 function getUsers(){ return JSON.parse(localStorage.getItem('divineUsers')||'[]'); }
@@ -132,7 +132,7 @@ function confirmPayment(userCode){
   let me = users.find(u=>u.code===userCode);
   if(!me || me.payment==="paid") return;
   me.payment = "paid"; saveUsers(users);
-  try{ fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({name:me.name,mobile:me.mobile,myCode:me.code,referrerCode:me.referrer,utr:me.utr,payment:'paid'})}); }catch(e){}
+  try{ fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({name:me.name,mobile:me.mobile,myCode:me.code,referrerCode:me.referrer,utr:me.utr,payment:'paid',adminPass:ADMIN_PASS})}); }catch(e){}
   let incomes = getIncomes();
   let cur = me.referrer;
   for(let level=0; level<5; level++){
@@ -144,6 +144,7 @@ function confirmPayment(userCode){
   }
   saveIncomes(incomes); updateIncomeDisplay();
 }
+ 
 function approveWithPassword(){
   var p = prompt("Admin Password dalo:");
   if(p === ADMIN_PASS){ approveAllPending(); } else { alert("Access Denied! Sirf Owner Approve kar sakta hai."); }
@@ -200,12 +201,14 @@ function withdraw(){
 }
 async function loadFromSheet(){
   try{
-    let r = await fetch(SHEET_URL);
+    let myCode = localStorage.getItem("myRefCode") || "";
+    let r = await fetch(SHEET_URL + "?code=" + myCode + "&adminPass=" + ADMIN_PASS);
     let d = await r.json();
     if(d.users && d.users.length){
       let old = getUsers(); let map={}; old.forEach(u=>{ map[u.code]=u; });
-      d.users.forEach(u=>{ if(u.myCode) map[u.myCode]={name:u.name,mobile:String(u.mobile),code:u.myCode,referrer:(u.referrerCode||'').toUpperCase(),utr:u.utr||'',payment:u.payment||'pending'}; });
+      d.users.forEach(u=>{ if(u.myCode) map[u.myCode]={name:u.name,mobile:u.mobile?String(u.mobile):(map[u.myCode]?.mobile||''),code:u.myCode,referrer:(u.referrerCode||'').toUpperCase(),utr:u.utr||'',payment:u.payment||'pending'}; });
       saveUsers(Object.values(map)); updateIncomeDisplay(); showPending();
+     if(d.incomes) saveIncomes(d.incomes);
       alert("Sheet se "+d.users.length+" log load ho gaye!");
     } else { alert("Sheet me abhi koi data nahi hai"); }
   }catch(e){ alert("Sheet se load nahi hua"); }
