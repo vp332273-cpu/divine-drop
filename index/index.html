@@ -154,13 +154,19 @@ function approveAllPending(){
   let pending = users.filter(u=>u.payment==="pending");
   if(pending.length===0){ alert("Koi Pending Payment nahi hai"); return; }
   if(!confirm(pending.length + " logo ki Payment Approve kar du?")) return;
-  pending.forEach(p=>{ confirmPayment(p.code); });
+ pending.forEach(p=>{ fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({action:"approve",code:p.code,password:"VP1810@P"})}); });
   document.getElementById("payStatus").innerHTML = "✅ Payment Successful";
   document.getElementById("payStatus").style.color = "green";
   alert(pending.length + " logo ki Payment Approve ho gayi!");
   showPending(); updateIncomeDisplay();
 }
-function approveOne(code){ confirmPayment(code); alert("Approve Ho Gaya!"); showPending(); updateIncomeDisplay(); }
+function approveOne(code){
+  var p = prompt("Admin Password dalo:");
+  if(p !== "VP1810@P"){ alert("Access Denied! Sirf Admin."); return; }
+  fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({action:"approve",code:code,password:"VP1810@P"})});
+  alert("Approve Ho Gaya! Income Sheet me ban gayi.");
+  showPending(); updateIncomeDisplay();
+}
 function showPending(){
   let users = getUsers();
   let pending = users.filter(u=>u.payment==="pending");
@@ -213,7 +219,7 @@ async function loadFromSheet(){
     } else { alert("Sheet me abhi koi data nahi hai"); }
   }catch(e){ alert("Sheet se load nahi hua"); }
 }
-loadFromSheet(); showPending(); updateIncomeDisplay();
+loadFromSheet();updateIncomeDisplay();
 </script>
 </body>
 </html>
