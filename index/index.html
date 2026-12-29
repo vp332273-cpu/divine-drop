@@ -127,24 +127,36 @@ function registerNewUser(){
   document.getElementById('teamName').value = myCode;
   showPending();
 }
-function confirmPayment(userCode){
+// FIX 1: Income banane wala function - ab sab jagah se call hoga
+function createIncomeFor(user){
   let users = getUsers();
-  let me = users.find(u=>u.code===userCode);
-  if(!me || me.payment==="paid") return;
-  me.payment = "paid"; saveUsers(users);
-  try{ fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({name:me.name,mobile:me.mobile,myCode:me.code,referrerCode:me.referrer,utr:me.utr,payment:'paid',adminPass:ADMIN_PASS})}); }catch(e){}
   let incomes = getIncomes();
-  let cur = me.referrer;
+  // Double income rokne ke liye check
+  if(incomes.find(x=>x.fromName===user.name && x.level===1)) return incomes;
+  let cur = user.referrer;
   for(let level=0; level<5; level++){
     if(!cur) break;
     let up = users.find(u=>u.code===cur);
-    if(!up) break;
-    incomes.push({ toCode:up.code, toName:up.name, fromName:me.name, level:level+1, amount:RATES[level], date:new Date().toDateString() });
+    if(!up){
+      // Upline Sheet me nahi hai to bhi uske Code pe Income banao (Divine001 jaisa)
+      incomes.push({ toCode:cur, toName:cur, fromName:user.name, level:level+1, amount:RATES[level], date:new Date().toDateString() });
+      break;
+    }
+    incomes.push({ toCode:up.code, toName:up.name, fromName:user.name, level:level+1, amount:RATES[level], date:new Date().toDateString() });
     cur = up.referrer;
   }
-  saveIncomes(incomes); updateIncomeDisplay();
+  saveIncomes(incomes);
+  return incomes;
 }
- 
+function confirmPayment(userCode){
+  let users = getUsers();
+  let me = users.find(u=>u.code===userCode);
+  if(!me || me.payment==="paid" || me.payment==="approved") return;
+  me.payment = "paid"; saveUsers(users);
+  try{ fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({name:me.name,mobile:me.mobile,myCode:me.code,referrerCode:me.referrer,utr:me.utr,payment:'paid',adminPass:ADMIN_PASS})}); }catch(e){}
+  createIncomeFor(me);
+  updateIncomeDisplay();
+}
 function approveWithPassword(){
   var p = prompt("Admin Password dalo:");
   if(p === ADMIN_PASS){ approveAllPending(); } else { alert("Access Denied! Sirf Owner Approve kar sakta hai."); }
@@ -154,20 +166,24 @@ function approveAllPending(){
   let pending = users.filter(u=>u.payment==="pending");
   if(pending.length===0){ alert("Koi Pending Payment nahi hai"); return; }
   if(!confirm(pending.length + " logo ki Payment Approve kar du?")) return;
- pending.forEach(p=>{ fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({action:"approve",code:p.code,password:"VP1810@P"})}); });
+  // FIX: Har ek ko approveOne jaisa hi treat karo taaki Income bane
+  pending.forEach(p=>{ doApprove(p.code); });
   document.getElementById("payStatus").innerHTML = "✅ Payment Successful";
   document.getElementById("payStatus").style.color = "green";
   alert(pending.length + " logo ki Payment Approve ho gayi!");
   showPending(); updateIncomeDisplay();
 }
-function approveOne(code){
-  var p = prompt("Admin Password dalo:");
-  if(p !== "VP1810@P"){ alert("Access Denied! Sirf Admin."); return; }
+function doApprove(code){
   fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({action:"approve",code:code,password:"VP1810@P"})});
   let users = getUsers();
   let u = users.find(x=>x.code===code);
-  if(u){ u.payment="approved"; }
-  localStorage.setItem('users', JSON.stringify(users));
+  if(u){ u.payment="approved"; saveUsers(users); createIncomeFor(u); }
+}
+function approveOne(code){
+  var p = prompt("Admin Password dalo:");
+  if(p !== "VP1810@P"){ alert("Access Denied! Sirf Admin."); return; }
+  // FIX 2: Sahi key me save karo - 'users' nahi, 'divineUsers'
+  doApprove(code);
   alert("Approve Ho Gaya! Income Sheet me ban gayi.");
   showPending(); updateIncomeDisplay();
 }
@@ -183,18 +199,30 @@ function showTeamFromSheet(myName){
   if(!myName){ alert("Code likho"); return; }
   let me = users.find(u=>u.name.toLowerCase()===myName.toLowerCase() || u.code===myName.toUpperCase());
   let myCode = me ? me.code : myName.toUpperCase();
+  localStorage.setItem("myRefCode", myCode);
   let team=[]; let queue=[myCode]; let seen=new Set([myCode]);
   while(queue.length){ let cur=queue.shift(); users.forEach(u=>{ if(u.referrer===cur && !seen.has(u.code)){ seen.add(u.code); team.push(u); queue.push(u.code); } }); }
   let h='<b>Total Team: '+team.length+' log</b><br><br>';
   team.forEach((m,i)=>{ h+='👤 '+(i+1)+'. '+m.name+' - '+(m.payment||'pending')+'<br>'; });
   if(!team.length) h+='Abhi koi nahi juda hai';
   document.getElementById('myTeam').innerHTML=h;
+  updateIncomeDisplay();
 }
 function updateIncomeDisplay(){
   let incomes = getIncomes();
+  let myCode = (localStorage.getItem("myRefCode")||"").toUpperCase();
+  let myName = "";
+  let users = getUsers();
+  let me = users.find(u=>u.code===myCode);
+  if(me) myName = me.name;
+  // Agar Code dala hai to sirf uski Income dikhao, nahi to sabki
+  let mine = incomes.filter(x=>{
+    if(!myCode) return true;
+    return x.toCode===myCode || x.toName===myName || x.toName===myCode;
+  });
   let total=0, l1=0,l2=0,l3=0,l4=0,l5=0, today=0;
   let todayStr = new Date().toDateString(); let byName={};
-  incomes.forEach(x=>{ total+=x.amount; if(x.level===1) l1+=x.amount; if(x.level===2) l2+=x.amount; if(x.level===3) l3+=x.amount; if(x.level===4) l4+=x.amount; if(x.level===5) l5+=x.amount; if(x.date===todayStr) today+=x.amount; byName[x.toName]=(byName[x.toName]||0)+x.amount; });
+  mine.forEach(x=>{ total+=x.amount; if(x.level===1) l1+=x.amount; if(x.level===2) l2+=x.amount; if(x.level===3) l3+=x.amount; if(x.level===4) l4+=x.amount; if(x.level===5) l5+=x.amount; if(x.date===todayStr) today+=x.amount; byName[x.fromName]=(byName[x.fromName]||0)+x.amount; });
   document.getElementById('totalIncome').innerText=total; document.getElementById('todayIncome').innerText=today;
   document.getElementById('l1Income').innerText=l1; document.getElementById('l2Income').innerText=l2; document.getElementById('l3Income').innerText=l3; document.getElementById('l4Income').innerText=l4; document.getElementById('l5Income').innerText=l5;
   document.getElementById('walletBalance').innerText=total;
@@ -217,8 +245,10 @@ async function loadFromSheet(){
     if(d.users && d.users.length){
       let old = getUsers(); let map={}; old.forEach(u=>{ map[u.code]=u; });
       d.users.forEach(u=>{ if(u.myCode) map[u.myCode]={name:u.name,mobile:u.mobile?String(u.mobile):(map[u.myCode]?.mobile||''),code:u.myCode,referrer:(u.referrerCode||'').toUpperCase(),utr:u.utr||'',payment:u.payment||'pending'}; });
-      saveUsers(Object.values(map)); updateIncomeDisplay(); showPending();
-     if(d.incomes) saveIncomes(d.incomes);
+      saveUsers(Object.values(map));
+      // FIX 3: Pehle Income Save karo, phir Display karo
+      if(d.incomes) saveIncomes(d.incomes);
+      updateIncomeDisplay(); showPending();
       alert("Sheet se "+d.users.length+" log load ho gaye!");
     } else { alert("Sheet me abhi koi data nahi hai"); }
   }catch(e){ alert("Sheet se load nahi hua"); }
