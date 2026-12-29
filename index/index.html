@@ -164,6 +164,10 @@ function approveOne(code){
   var p = prompt("Admin Password dalo:");
   if(p !== "VP1810@P"){ alert("Access Denied! Sirf Admin."); return; }
   fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({action:"approve",code:code,password:"VP1810@P"})});
+  let users = getUsers();
+  let u = users.find(x=>x.code===code);
+  if(u){ u.payment="approved"; }
+  localStorage.setItem('users', JSON.stringify(users));
   alert("Approve Ho Gaya! Income Sheet me ban gayi.");
   showPending(); updateIncomeDisplay();
 }
